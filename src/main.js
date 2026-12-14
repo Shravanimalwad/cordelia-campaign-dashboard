@@ -38,16 +38,15 @@ function render(){
 
   document.querySelector('#root').innerHTML = `
   <div class="app-shell">
-    <div class="workspace">
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark"><span></span><span></span><span></span></div>
         <div><div class="brand-name">CORDELIA <em>CRUISES</em></div><div class="brand-sub">CAMPAIGN INTELLIGENCE</div></div>
       </div>
-      <div class="top-right"><label class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search dashboard" aria-label="Search dashboard"></label><button class="icon-button" id="notificationBtn" aria-label="Show notifications">♧<i></i></button><span class="top-divider"></span><span class="profile-avatar" aria-label="Cordelia marketing team">CM</span><span class="period-label">FY 2026–27</span></div>
+      <div class="top-right"><span class="live-dot"></span><span>CAMPAIGN OVERVIEW</span><span class="top-divider"></span><span class="period-label">FY 2026–27</span></div>
     </header>
 
-    <main class="main" id="overview">
+    <main class="main">
       <section class="hero">
         <div><div class="eyebrow">MARKETING PERFORMANCE / INDIA</div><h1>Campaign <i>Dashboard</i></h1><p>A clear view of media delivery, demand generation and lead quality.</p></div>
         <div class="hero-ship"><div class="sun"></div><div class="wave w1"></div><div class="wave w2"></div><div class="ship"><div class="ship-top"></div><div class="ship-body"></div><div class="ship-line"></div></div><div class="hero-caption">SAIL INTO BETTER INSIGHTS <span>✦</span></div></div>
@@ -71,7 +70,7 @@ function render(){
         ${kpi('CPL',money(cpl),'Cost per enquiry','⌁')}
       </section>
 
-      <div class="section-heading" id="inventory"><div><span class="section-index">01</span><div><h2>Inventory-wise demand <i>& lead quality</i></h2><p>Understand which cabin categories are creating the strongest demand.</p></div></div><span class="section-tag">INVENTORY PERFORMANCE</span></div>
+      <div class="section-heading"><div><span class="section-index">01</span><div><h2>Inventory-wise demand <i>& lead quality</i></h2><p>Understand which cabin categories are creating the strongest demand.</p></div></div><span class="section-tag">INVENTORY PERFORMANCE</span></div>
       <section class="two-col">
         <article class="panel demand-panel">
           <div class="panel-head"><div><h3>Inventory demand overview</h3><p>Enquiries and lead volume by cabin category</p></div><span class="mini-select">ENQUIRIES ↗</span></div>
@@ -89,7 +88,7 @@ function render(){
         <div class="table-scroll"><table><thead><tr><th>INVENTORY</th><th>SPEND</th><th>IMPRESSIONS</th><th>ENQUIRIES</th><th>QUALIFIED LEADS</th><th>CPM</th><th>CPL</th></tr></thead><tbody>${inv.map(x=>`<tr><td><strong>${x.name}</strong></td><td>${money(x.spend)}</td><td>${compact(x.impressions)}</td><td>${x.enquiries.toLocaleString('en-IN')}</td><td>${x.leads}</td><td>${money(x.cpm)}</td><td><b>${money(x.cpl)}</b></td></tr>`).join('')}</tbody></table></div>
       </section>
 
-      <div class="section-heading second" id="media"><div><span class="section-index">02</span><div><h2>CPM & media delivery <i>intelligence</i></h2><p>Compare planned delivery against actual platform performance.</p></div></div><span class="section-tag">MEDIA EFFECTIVENESS</span></div>
+      <div class="section-heading second"><div><span class="section-index">02</span><div><h2>CPM & media delivery <i>intelligence</i></h2><p>Compare planned delivery against actual platform performance.</p></div></div><span class="section-tag">MEDIA EFFECTIVENESS</span></div>
       <section class="two-col media-grid">
         <article class="panel delivery-panel">
           <div class="panel-head"><div><h3>Planned vs. delivered</h3><p>Impression delivery by media partner</p></div><span class="badge-soft"> ${(deliveredPct).toFixed(1)}% OVERALL DELIVERY</span></div>
@@ -107,7 +106,7 @@ function render(){
         <div class="table-scroll"><table><thead><tr><th>MEDIA PARTNER</th><th>PLANNED IMP.</th><th>DELIVERED IMP.</th><th>DELIVERY %</th><th>SPEND</th><th>ENQUIRIES</th><th>CPM</th></tr></thead><tbody>${media.map(x=>`<tr><td><strong>${x.name}</strong></td><td>${compact(x.planned)}</td><td>${compact(x.delivered)}</td><td><span class="status-pill">${(x.delivered/x.planned*100).toFixed(1)}%</span></td><td>${money(x.spend)}</td><td>${x.enquiries.toLocaleString('en-IN')}</td><td>${money(x.cpm)}</td></tr>`).join('')}</tbody></table></div>
       </section>
 
-      <div class="section-heading second" id="regions"><div><span class="section-index">03</span><div><h2>Geographic <i>demand</i></h2><p>Explore regional demand signals and campaign efficiency across India.</p></div></div><span class="section-tag">REGIONAL INTELLIGENCE</span></div>
+      <div class="section-heading second"><div><span class="section-index">03</span><div><h2>Geographic <i>demand</i></h2><p>Explore regional demand signals and campaign efficiency across India.</p></div></div><span class="section-tag">REGIONAL INTELLIGENCE</span></div>
       <section class="geo-grid">
         <article class="panel map-panel"><div class="panel-head"><div><h3>Demand across India</h3><p>Regional enquiry distribution</p></div><span class="badge-soft">INDIA</span></div>
           <div class="map-area"><svg viewBox="0 0 340 390" role="img" aria-label="Illustrative map of India with regional demand markers"><path class="india-shape" d="M119 17 L153 28 167 50 195 56 206 83 229 94 235 123 260 143 245 165 255 190 236 211 224 241 207 261 197 290 178 319 163 355 143 370 126 342 119 313 102 287 92 258 77 238 66 208 50 185 61 159 53 134 75 114 82 87 100 72 96 45Z"/><path class="map-line" d="M83 114 L226 215 M67 184 L220 183 M105 73 L196 290 M73 238 L235 165"/><circle class="pin p1" cx="104" cy="251" r="9"/><circle class="pin p2" cx="133" cy="284" r="7"/><circle class="pin p3" cx="161" cy="316" r="8"/><circle class="pin p4" cx="179" cy="173" r="11"/><circle class="pin p5" cx="150" cy="91" r="7"/><circle class="pin p6" cx="174" cy="127" r="6"/><text x="22" y="257">KERALA</text><text x="184" y="178">MAHARASHTRA</text><text x="184" y="320">TAMIL NADU</text><text x="185" y="92">DELHI NCR</text></svg><div class="map-legend"><span><i class="pin-key high"></i> High demand</span><span><i class="pin-key mid"></i> Medium demand</span><span><i class="pin-key low"></i> Emerging</span></div></div>
@@ -123,28 +122,15 @@ function render(){
       </section>
       <footer><div class="footer-brand">CORDELIA <em>CRUISES</em></div><span>CAMPAIGN BUSINESS INTELLIGENCE · FRONTEND DEMO</span><span>FIGURES SHOWN ARE ILLUSTRATIVE</span></footer>
     </main>
-    </div>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>`;
   document.querySelector('#inventoryFilter').addEventListener('change',e=>{selectedInventory=e.target.value;render()});
   document.querySelector('#regionFilter').addEventListener('change',e=>{selectedRegion=e.target.value;render()});
   document.querySelector('#regionSelect').addEventListener('change',e=>{selectedRegion=e.target.value;render()});
   document.querySelector('#exportBtn').addEventListener('click',exportCSV);
-  document.querySelector('#globalSearch').addEventListener('input',e=>{
-    const query=e.target.value.trim().toLowerCase();
-    document.querySelectorAll('tbody tr').forEach(row=>{row.hidden=!!query&&!row.textContent.toLowerCase().includes(query)});
-    document.querySelectorAll('.bar-row').forEach(row=>{row.hidden=!!query&&!row.textContent.toLowerCase().includes(query)});
-  });
-  document.querySelector('#notificationBtn').addEventListener('click',()=>showToast('You’re all caught up. Campaign data is current for FY 2026–27.'));
-  document.querySelectorAll('.side-link').forEach(link=>link.addEventListener('click',()=>{
-    document.querySelectorAll('.side-link').forEach(item=>item.classList.remove('active'));
-    link.classList.add('active');
-  }));
 }
 function kpi(label,value,sub,icon){return `<article class="kpi-card"><div class="kpi-top"><span>${label}</span><i>${icon}</i></div><strong>${value}</strong><small>${sub}</small><div class="kpi-accent"></div></article>`}
-function showToast(message){const toast=document.querySelector('#toast');toast.textContent=message;toast.classList.add('visible');clearTimeout(window.__cordeliaToast);window.__cordeliaToast=setTimeout(()=>toast.classList.remove('visible'),3200)}
 function exportCSV(){
   const rows=[['Region','Spend','Impressions','Enquiries','Qualified Leads','CPM','CPL'],...regions.map(x=>[x.name,x.spend,x.impressions,x.enquiries,x.leads,x.cpm,x.cpl])];
-  const csv=rows.map(r=>r.join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cordelia-campaign-performance.csv';a.click();URL.revokeObjectURL(a.href);showToast('Campaign performance report exported successfully.');
+  const csv=rows.map(r=>r.join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cordelia-campaign-performance.csv';a.click();URL.revokeObjectURL(a.href);
 }
 render();
