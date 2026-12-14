@@ -120,7 +120,7 @@ function render(){
         <div class="panel-head"><div><h3>Region-wise performance table</h3><p>Compare campaign efficiency across key markets</p></div><span class="table-count">${reg.length} REGIONS</span></div>
         <div class="table-scroll"><table><thead><tr><th>REGION</th><th>SPEND</th><th>IMPRESSIONS</th><th>ENQUIRIES</th><th>QUALIFIED LEADS</th><th>CPM</th><th>CPL</th></tr></thead><tbody>${reg.map(x=>`<tr><td><strong>${x.name}</strong></td><td>${money(x.spend)}</td><td>${compact(x.impressions)}</td><td>${x.enquiries.toLocaleString('en-IN')}</td><td>${x.leads}</td><td>${money(x.cpm)}</td><td><b>${money(x.cpl)}</b></td></tr>`).join('')}</tbody></table></div>
       </section>
-      <footer><div class="footer-brand">CORDELIA <em>CRUISES</em></div><span>CAMPAIGN BUSINESS INTELLIGENCE · FRONTEND DEMO</span><span>FIGURES SHOWN ARE ILLUSTRATIVE</span></footer>
+      <footer><div class="footer-brand">CORDELIA <em>CRUISES</em></div></footer>
     </main>
   </div>`;
   document.querySelector('#inventoryFilter').addEventListener('change',e=>{selectedInventory=e.target.value;render()});
