@@ -70,6 +70,7 @@ function render(){
         ${kpi('CPL',money(cpl),'Cost per enquiry','⌁')}
       </section>
 
+      <section class="dashboard-section section-one">
       <div class="section-heading"><div><span class="section-index">01</span><div><h2>Inventory-wise demand <i>& lead quality</i></h2><p>Understand which cabin categories are creating the strongest demand.</p></div></div><span class="section-tag">INVENTORY PERFORMANCE</span></div>
       <section class="two-col">
         <article class="panel demand-panel">
@@ -88,6 +89,8 @@ function render(){
         <div class="table-scroll"><table><thead><tr><th>INVENTORY</th><th>SPEND</th><th>IMPRESSIONS</th><th>ENQUIRIES</th><th>QUALIFIED LEADS</th><th>CPM</th><th>CPL</th></tr></thead><tbody>${inv.map(x=>`<tr><td><strong>${x.name}</strong></td><td>${money(x.spend)}</td><td>${compact(x.impressions)}</td><td>${x.enquiries.toLocaleString('en-IN')}</td><td>${x.leads}</td><td>${money(x.cpm)}</td><td><b>${money(x.cpl)}</b></td></tr>`).join('')}</tbody></table></div>
       </section>
 
+      </section>
+      <section class="dashboard-section section-two">
       <div class="section-heading second"><div><span class="section-index">02</span><div><h2>CPM & media delivery <i>intelligence</i></h2><p>Compare planned delivery against actual platform performance.</p></div></div><span class="section-tag">MEDIA EFFECTIVENESS</span></div>
       <section class="two-col media-grid">
         <article class="panel delivery-panel">
@@ -106,6 +109,8 @@ function render(){
         <div class="table-scroll"><table><thead><tr><th>MEDIA PARTNER</th><th>PLANNED IMP.</th><th>DELIVERED IMP.</th><th>DELIVERY %</th><th>SPEND</th><th>ENQUIRIES</th><th>CPM</th></tr></thead><tbody>${media.map(x=>`<tr><td><strong>${x.name}</strong></td><td>${compact(x.planned)}</td><td>${compact(x.delivered)}</td><td><span class="status-pill">${(x.delivered/x.planned*100).toFixed(1)}%</span></td><td>${money(x.spend)}</td><td>${x.enquiries.toLocaleString('en-IN')}</td><td>${money(x.cpm)}</td></tr>`).join('')}</tbody></table></div>
       </section>
 
+      </section>
+      <section class="dashboard-section section-three">
       <div class="section-heading second"><div><span class="section-index">03</span><div><h2>Geographic <i>demand</i></h2><p>Explore regional demand signals and campaign efficiency across India.</p></div></div><span class="section-tag">REGIONAL INTELLIGENCE</span></div>
       <section class="geo-grid">
         <article class="panel map-panel"><div class="panel-head"><div><h3>Demand across India</h3><p>Regional enquiry distribution</p></div><span class="badge-soft">INDIA</span></div>
@@ -119,6 +124,7 @@ function render(){
       <section class="panel table-panel region-table">
         <div class="panel-head"><div><h3>Region-wise performance table</h3><p>Compare campaign efficiency across key markets</p></div><span class="table-count">${reg.length} REGIONS</span></div>
         <div class="table-scroll"><table><thead><tr><th>REGION</th><th>SPEND</th><th>IMPRESSIONS</th><th>ENQUIRIES</th><th>QUALIFIED LEADS</th><th>CPM</th><th>CPL</th></tr></thead><tbody>${reg.map(x=>`<tr><td><strong>${x.name}</strong></td><td>${money(x.spend)}</td><td>${compact(x.impressions)}</td><td>${x.enquiries.toLocaleString('en-IN')}</td><td>${x.leads}</td><td>${money(x.cpm)}</td><td><b>${money(x.cpl)}</b></td></tr>`).join('')}</tbody></table></div>
+      </section>
       </section>
       <footer><div class="footer-brand">CORDELIA <em>CRUISES</em></div></footer>
     </main>
