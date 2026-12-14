@@ -38,14 +38,6 @@ function render(){
 
   document.querySelector('#root').innerHTML = `
   <div class="app-shell">
-    <aside class="sidebar" aria-label="Primary navigation">
-      <div class="sidebar-label">WORKSPACE</div>
-      <a class="side-link active" href="#overview"><span>◫</span> Overview</a>
-      <a class="side-link" href="#inventory"><span>▤</span> Inventory insights</a>
-      <a class="side-link" href="#media"><span>◉</span> Media delivery</a>
-      <a class="side-link" href="#regions"><span>⌖</span> Regional demand</a>
-      <div class="sidebar-bottom"><div class="support-mark">✦</div><b>Need a clearer view?</b><small>Your campaign intelligence, all in one place.</small></div>
-    </aside>
     <div class="workspace">
     <header class="topbar">
       <div class="brand">
