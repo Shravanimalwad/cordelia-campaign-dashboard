@@ -40,15 +40,15 @@ function render(){
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark"><span></span><span></span><span></span></div>
-        <div><div class="brand-name">CORDELIA <em>CRUISES</em></div><div class="brand-sub">CAMPAIGN INTELLIGENCE</div></div>
+        <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/4/45/Logo_corelia_cruises.png" alt="Cordelia Cruises logo" />
+        <div class="brand-sub">CAMPAIGN INTELLIGENCE</div>
       </div>
       <div class="top-right"><span class="live-dot"></span><span>CAMPAIGN OVERVIEW</span><span class="top-divider"></span><span class="period-label">FY 2026–27</span></div>
     </header>
 
     <main class="main">
       <section class="hero">
-        <div><div class="eyebrow">MARKETING PERFORMANCE / INDIA</div><h1>Campaign <i>Dashboard</i></h1><p>A clear view of media delivery, demand generation and lead quality.</p></div>
+        <div><div class="eyebrow">MARKETING PERFORMANCE / INDIA</div><h1><span>Campaign</span> <i>Dashboard</i></h1><p>A clear view of media delivery, demand generation and lead quality.</p></div>
         <div class="hero-ship"><div class="sun"></div><div class="wave w1"></div><div class="wave w2"></div><div class="ship"><div class="ship-top"></div><div class="ship-body"></div><div class="ship-line"></div></div><div class="hero-caption">SAIL INTO BETTER INSIGHTS <span>✦</span></div></div>
       </section>
 

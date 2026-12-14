@@ -158,3 +158,25 @@ tbody tr:hover{background:#FFFAFA}
 .region-metrics b,.media-stats b{color:var(--cordelia-ink)}
 footer{border-top-color:#F1DFE6;color:var(--cordelia-muted)}
 @media(max-width:720px){.dashboard-section{margin-top:22px}.dashboard-section+.dashboard-section{padding-top:2px}.section-heading{margin-top:23px}}
+
+/* Final Cordelia header + hero correction */
+.brand{gap:14px;min-width:0}
+.brand-logo{display:block;width:66px;height:66px;object-fit:contain;flex:0 0 auto}
+.brand-sub{font-size:9px;letter-spacing:2.2px;color:#806F7D;font-weight:700}
+.topbar{min-height:88px;height:auto;padding-top:8px;padding-bottom:8px}
+.top-right{color:#806F7D}
+.top-divider{background:#EBDCE6}
+.hero{background:linear-gradient(115deg,#FFFFFF 0%,#FFF8F8 68%,#FCEEF7 100%);color:#29232B;border:1px solid #F4E3EA;box-shadow:0 12px 30px rgba(147,40,142,.075)}
+.hero h1{color:#93288E;font-size:clamp(32px,3vw,42px);font-weight:800;letter-spacing:-1.7px}
+.hero h1 span{color:#93288E}
+.hero h1 i{font-style:normal;font-family:'Playfair Display',serif;font-weight:600;color:#E47782;text-shadow:none}
+.eyebrow{color:#93288E}
+.hero p{color:#65545F}
+.hero-caption{color:#A56D8E}
+.hero-caption span{color:#FEA0A0}
+.sun{background:#FEA0A0;opacity:.22}
+.wave{border-top-color:#E8B8D4}
+.ship-body{background:linear-gradient(90deg,#93288E,#D86E9D)}
+.ship-top{background:#E8C6DE}
+.ship-line{background:#FEA0A0}
+@media(max-width:720px){.brand-logo{width:54px;height:54px}.topbar{min-height:70px}.brand-sub{font-size:7px;letter-spacing:1.5px}.hero h1,.hero h1 i{font-size:27px}}
